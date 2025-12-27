@@ -1,0 +1,54 @@
+{
+  "scopeName": "source.pipeline",
+  "patterns": [
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#jobTypes"
+    }
+  ],
+  "repository": {
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.pipeline",
+          "match": "\\b(Pipeline|Job|Trigger|script|environment|dependsOn)\\b"
+        }
+      ]
+    },
+    "jobTypes": {
+      "patterns": [
+        {
+          "name": "constant.language.pipeline",
+          "match": "\\b(push|merge|schedule)\\b"
+        }
+      ]
+    },
+    "strings": {
+      "name": "string.quoted.double.pipeline",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.pipeline",
+          "match": "\\\\."
+        }
+      ]
+    },
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.pipeline",
+          "match": "//.*$"
+        }
+      ]
+    }
+  }
+}

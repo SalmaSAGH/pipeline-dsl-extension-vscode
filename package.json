@@ -1,0 +1,156 @@
+{
+  "name": "pipeline-dsl",
+  "displayName": "Pipeline DSL",
+  "description": "Language support for Pipeline CI/CD DSL with syntax highlighting, snippets, and YAML generation",
+  "version": "1.0.0",
+  "publisher": "SalmaSAGHOUGH",
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/pipeline-dsl-vscode"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "activationEvents": [
+  "onCommand:pipeline.generateYaml",
+  "onCommand:pipeline.validate",
+  "onCommand:pipeline.newPipeline",
+  "onLanguage:pipeline"
+],
+
+  "categories": [
+    "Programming Languages",
+    "Snippets",
+    "Formatters"
+  ],
+  "keywords": [
+    "pipeline",
+    "ci/cd",
+    "gitlab",
+    "devops",
+    "yaml"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "pipeline",
+        "aliases": [
+          "Pipeline",
+          "pipeline"
+        ],
+        "extensions": [
+          ".pipeline"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "pipeline",
+        "scopeName": "source.pipeline",
+        "path": "./syntaxes/pipeline.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "pipeline",
+        "path": "./snippets/pipeline.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "pipeline.generateYaml",
+        "title": "Pipeline: Generate GitLab CI YAML",
+        "icon": "$(file-code)"
+      },
+      {
+        "command": "pipeline.validate",
+        "title": "Pipeline: Validate Pipeline",
+        "icon": "$(check)"
+      },
+      {
+        "command": "pipeline.newPipeline",
+        "title": "Pipeline: Create New Pipeline",
+        "icon": "$(add)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "pipeline.generateYaml",
+        "key": "ctrl+shift+g",
+        "mac": "cmd+shift+g",
+        "when": "resourceLangId == pipeline"
+      },
+      {
+        "command": "pipeline.validate",
+        "key": "ctrl+shift+v",
+        "mac": "cmd+shift+v",
+        "when": "resourceLangId == pipeline"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "when": "resourceLangId == pipeline",
+          "command": "pipeline.generateYaml",
+          "group": "pipeline@1"
+        },
+        {
+          "when": "resourceLangId == pipeline",
+          "command": "pipeline.validate",
+          "group": "pipeline@2"
+        }
+      ],
+      "editor/title": [
+        {
+          "when": "resourceLangId == pipeline",
+          "command": "pipeline.generateYaml",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Pipeline DSL",
+      "properties": {
+        "pipeline.autoValidate": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically validate pipeline files on save"
+        },
+        "pipeline.defaultTrigger": {
+          "type": "string",
+          "enum": [
+            "push",
+            "merge",
+            "schedule"
+          ],
+          "default": "push",
+          "description": "Default trigger for new pipelines"
+        },
+        "pipeline.defaultEnvironment": {
+          "type": "string",
+          "enum": [
+            "production",
+            "staging",
+            "testing",
+            "development"
+          ],
+          "default": "development",
+          "description": "Default environment for new jobs"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "pretest": "npm run lint",
+    "test": "node ./test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.80.0",
+    "@types/node": "16.x",
+    "eslint": "^8.41.0"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "Pipeline Template": {
+    "prefix": "pipeline",
+    "body": [
+      "Pipeline ${1:MyPipeline} {",
+      "    Trigger ${2|push,merge,schedule|}",
+      "    ",
+      "    Job \"${3:BuildBackend}\"",
+      "    script \"${4:mvn clean install}\"",
+      "    environment ${5|production,staging,testing,development|}",
+      "    ",
+      "    Job \"${6:UnitTests}\"",
+      "    script \"${7:mvn test}\"",
+      "    environment testing",
+      "    dependsOn \"${3:BuildBackend}\"",
+      "}"
+    ],
+    "description": "Create a new Pipeline template"
+  },
+  "Job": {
+    "prefix": "job",
+    "body": [
+      "Job \"${1:JobName}\"",
+      "script \"${2:echo 'TODO'}\"",
+      "environment ${3|production,staging,testing,development|}",
+      "${4:dependsOn \"${5:PreviousJob}\"}"
+    ],
+    "description": "Create a new Job"
+  },
+  "Job with Dependencies": {
+    "prefix": "jobdep",
+    "body": [
+      "Job \"${1:JobName}\"",
+      "script \"${2:command}\"",
+      "environment ${3|production,staging,testing,development|}",
+      "dependsOn \"${4:Job1}\", \"${5:Job2}\""
+    ],
+    "description": "Create a Job with multiple dependencies"
+  }
+}
